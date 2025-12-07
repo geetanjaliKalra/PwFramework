@@ -1,0 +1,62 @@
+# Playwright E2E Framework Configuration
+# CI/CD Integration settings
+
+# Azure Pipelines Configuration (if using Azure)
+trigger:
+  - main
+  - develop
+
+pr:
+  - main
+  - develop
+
+pool:
+  vmImage: "ubuntu-latest"
+
+strategy:
+  matrix:
+    Chrome:
+      BROWSER: chromium
+    Firefox:
+      BROWSER: firefox
+    Safari:
+      BROWSER: webkit
+
+variables:
+  BASE_URL: "https://practice.expandtesting.com"
+  NODE_VERSION: "18.x"
+
+steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: $(NODE_VERSION)
+    displayName: "Install Node.js"
+
+  - script: npm ci
+    displayName: "Install dependencies"
+
+  - script: npx playwright install --with-deps $(BROWSER)
+    displayName: "Install Playwright Browsers"
+
+  - script: npm run test -- --project=$(BROWSER)
+    displayName: "Run E2E Tests"
+    env:
+      BASE_URL: $(BASE_URL)
+
+  - task: PublishTestResults@2
+    condition: always()
+    inputs:
+      testResultsFormat: "JUnit"
+      testResultsFiles: "**/junit.xml"
+      mergeTestResults: true
+      publishRunAttachments: true
+      failTaskOnFailedTests: true
+    displayName: "Publish Test Results"
+
+  - task: PublishBuildArtifacts@1
+    condition: always()
+    inputs:
+      pathToPublish: "$(System.DefaultWorkingDirectory)/test-results"
+      artifactName: "test-artifacts-$(BROWSER)"
+      publishLocation: "Container"
+    displayName: "Publish Test Artifacts"

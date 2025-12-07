@@ -1,0 +1,14 @@
+node_modules/
+dist/
+test-results/
+.env
+.env.local
+screenshots/
+*.log
+.DS_Store
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+.vs/

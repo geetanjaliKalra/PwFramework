@@ -1,0 +1,36 @@
+{
+  "name": "pw-framework",
+  "version": "1.0.0",
+  "description": "Playwright TypeScript E2E Framework with Page Objects, Fixtures, Parallel Execution, Reporting, and CI/CD Integration",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "test:chrome": "playwright test -c playwright.config.ts --project=chromium",
+    "test:firefox": "playwright test -c playwright.config.ts --project=firefox",
+    "test:webkit": "playwright test -c playwright.config.ts --project=webkit",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:sequential": "playwright test --workers=1",
+    "test:report": "playwright show-report",
+    "codegen": "playwright codegen"
+  },
+  "keywords": [
+    "playwright",
+    "e2e",
+    "testing",
+    "typescript",
+    "automation"
+  ],
+  "author": "Naveen AutomationLabs",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.40.1",
+    "@types/node": "^20.10.5",
+    "typescript": "^5.3.3",
+    "csv-parse": "^5.5.0",
+    "@types/jest": "^29.5.8"
+  }
+}

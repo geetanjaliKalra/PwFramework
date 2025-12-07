@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "username": "practice",
+    "password": "SuperSecurePassword!",
+    "email": "practice@example.com",
+    "firstName": "John",
+    "lastName": "Doe",
+    "role": "admin",
+    "status": "active"
+  },
+  {
+    "id": 2,
+    "username": "testuser",
+    "password": "TestPassword123!",
+    "email": "testuser@example.com",
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "role": "user",
+    "status": "active"
+  },
+  {
+    "id": 3,
+    "username": "demouser",
+    "password": "DemoPassword456!",
+    "email": "demo@example.com",
+    "firstName": "Demo",
+    "lastName": "User",
+    "role": "user",
+    "status": "inactive"
+  },
+  {
+    "id": 4,
+    "username": "invaliduser",
+    "password": "InvalidPassword",
+    "email": "invalid@example.com",
+    "firstName": "Invalid",
+    "lastName": "User",
+    "role": "guest",
+    "status": "inactive"
+  }
+]

@@ -1,0 +1,16 @@
+id,productName,category,price,stock,status
+1,Laptop,Electronics,999.99,50,active
+2,Mouse,Electronics,25.50,200,active
+3,Keyboard,Electronics,79.99,150,active
+4,Monitor,Electronics,299.99,30,active
+5,USB Cable,Accessories,9.99,500,active
+6,Phone Case,Accessories,14.99,300,active
+7,Screen Protector,Accessories,5.99,400,active
+8,Headphones,Electronics,149.99,75,inactive
+9,Webcam,Electronics,89.99,40,active
+10,SSD Drive,Electronics,129.99,60,active
+11,RAM Memory,Electronics,89.99,80,active
+12,Power Bank,Accessories,39.99,120,active
+13,USB Hub,Accessories,29.99,90,active
+14,Cable Organizer,Accessories,12.99,200,inactive
+15,Laptop Stand,Accessories,44.99,110,active
